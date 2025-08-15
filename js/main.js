@@ -18,6 +18,8 @@ class TechBlog {
         this.setupLazyLoading();
         this.renderArticles();
         this.setupCarouselAutoplay();
+        this.handleUrlNavigation();
+        this.setupContactForm();
     }
 
     setupEventListeners() {
@@ -80,6 +82,22 @@ class TechBlog {
             } else {
                 navbar.classList.remove('scrolled');
             }
+            });
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const offsetTop = targetElement.offsetTop - 80; // Account for sticky navbar
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
         });
     }
 
@@ -378,7 +396,14 @@ class TechBlog {
         const modalTitle = document.getElementById('modalTitle');
         const modalBody = document.getElementById('modalBody');
 
-        modalTitle.textContent = article.title;
+        modalTitle.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center">
+                <span>${article.title}</span>
+                <button class="btn btn-outline-light btn-sm" onclick="techBlog.shareArticle(${article.id})">
+                    <i class="fas fa-share-alt me-1"></i> Share
+                </button>
+            </div>
+        `;
         modalBody.innerHTML = `
             <div class="article-header mb-4">
                 <img src="${article.image}" alt="${article.title}" class="img-fluid rounded mb-3">
@@ -400,12 +425,29 @@ class TechBlog {
                 <p class="lead">${article.excerpt}</p>
                 <div class="article-text">${this.formatArticleContent(article.content)}</div>
             </div>
+            <div class="social-share mt-4 mb-4">
+                <h6>Share this article:</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-primary btn-sm" onclick="techBlog.shareToTwitter(${article.id})" title="Share on Twitter">
+                        <i class="fab fa-twitter me-1"></i> Twitter
+                    </button>
+                    <button class="btn btn-primary btn-sm" onclick="techBlog.shareToLinkedIn(${article.id})" title="Share on LinkedIn">
+                        <i class="fab fa-linkedin me-1"></i> LinkedIn
+                    </button>
+                    <button class="btn btn-success btn-sm" onclick="techBlog.shareToWhatsApp(${article.id})" title="Share on WhatsApp">
+                        <i class="fab fa-whatsapp me-1"></i> WhatsApp
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="techBlog.copyToClipboard(${article.id})" title="Copy article link">
+                        <i class="fas fa-copy me-1"></i> Copy Link
+                    </button>
+                </div>
+            </div>
             <div class="related-articles mt-4">
                 <h5>Related Articles</h5>
                 <div class="row">
                     ${this.getRelatedArticles(article).map(related => `
                         <div class="col-md-6 mb-3">
-                            <div class="card h-100">
+                            <div class="card h-100 related-article-card" style="cursor: pointer;" onclick="techBlog.showArticle(${related.id})">
                                 <div class="row g-0">
                                     <div class="col-4">
                                         <img src="${related.image}" class="img-fluid rounded-start h-100" style="object-fit: cover;" alt="${related.title}">
@@ -414,7 +456,10 @@ class TechBlog {
                                         <div class="card-body p-2">
                                             <h6 class="card-title">${related.title.substring(0, 50)}...</h6>
                                             <small class="text-muted">${related.readTime} read</small>
-                                        </div>
+                                        <div class="mt-1">
+                                                <small class="text-primary">Click to read →</small>
+                                            </div>
+                                            </div>
                                     </div>
                                 </div>
                             </div>
@@ -437,6 +482,176 @@ class TechBlog {
         return this.articles
             .filter(a => a.id !== article.id && a.category === article.category)
             .slice(0, 2);
+    }
+
+    shareArticle(articleId) {
+        const article = this.articles.find(a => a.id === articleId);
+        if (!article) return;
+        // Show share options (this could be expanded to a dedicated share modal)
+        this.showShareOptions(article);
+    }
+    shareToTwitter(articleId) {
+        const article = this.articles.find(a => a.id === articleId);
+        if (!article) return;
+        const text = `Check out this article: ${article.title}`;
+        const url = `${window.location.origin}${window.location.pathname}#article-${articleId}`;
+        const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+        
+        window.open(twitterUrl, '_blank', 'width=550,height=400');
+        this.showShareNotification('Shared to Twitter!');
+    }
+    shareToLinkedIn(articleId) {
+        const article = this.articles.find(a => a.id === articleId);
+        if (!article) return;
+        const url = `${window.location.origin}${window.location.pathname}#article-${articleId}`;
+        const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+        
+        window.open(linkedInUrl, '_blank', 'width=550,height=400');
+        this.showShareNotification('Shared to LinkedIn!');
+    }
+    shareToWhatsApp(articleId) {
+        const article = this.articles.find(a => a.id === articleId);
+        if (!article) return;
+        const text = `Check out this interesting article: ${article.title}`;
+        const url = `${window.location.origin}${window.location.pathname}#article-${articleId}`;
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`;
+        
+        window.open(whatsappUrl, '_blank');
+        this.showShareNotification('Shared to WhatsApp!');
+    }
+    async copyToClipboard(articleId, buttonElement = null) {
+        const article = this.articles.find(a => a.id === articleId);
+        if (!article) return;
+        const url = `${window.location.origin}${window.location.pathname}#article-${articleId}`;
+        
+        // Find button element if not provided
+        if (!buttonElement) {
+            buttonElement = document.querySelector(`button[onclick*="copyToClipboard(${articleId})"]`);
+        }
+        
+        try {
+            await navigator.clipboard.writeText(url);
+            
+            this.showCopySuccess(buttonElement);
+        } catch (err) {
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = url;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            this.showCopySuccess(buttonElement);
+        }
+    }
+    showCopySuccess(button) {
+        if (!button) return;
+        
+        const originalText = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-check me-1"></i> Copied!';
+        button.classList.add('btn-success');
+        button.classList.remove('btn-secondary');
+        
+        setTimeout(() => {
+            button.innerHTML = originalText;
+            button.classList.remove('btn-success');
+            button.classList.add('btn-secondary');
+        }, 2000);
+        
+        this.showShareNotification('Article link copied to clipboard!');
+    }
+    showShareNotification(message) {
+        const toast = document.getElementById('shareToast');
+        const toastBody = toast.querySelector('.toast-body');
+        toastBody.textContent = message;
+        
+        const toastInstance = new bootstrap.Toast(toast);
+        toastInstance.show();
+    }
+
+    setupContactForm() {
+        const contactForm = document.getElementById('contactForm');
+        if (!contactForm) return;
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.handleContactFormSubmission();
+        });
+    }
+    handleContactFormSubmission() {
+        const form = document.getElementById('contactForm');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const formData = new FormData(form);
+        
+        // Get form values
+        const name = document.getElementById('contactName').value;
+        const email = document.getElementById('contactEmail').value;
+        const subject = document.getElementById('contactSubject').value;
+        const message = document.getElementById('contactMessage').value;
+        // Show loading state
+        const originalBtnText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+        submitBtn.disabled = true;
+        // Simulate form submission (in a real app, this would be an API call)
+        setTimeout(() => {
+            // Reset form
+            form.reset();
+            
+            // Reset button
+            submitBtn.innerHTML = originalBtnText;
+            submitBtn.disabled = false;
+            // Show success notification
+            this.showContactSuccessNotification(name);
+        }, 2000);
+    }
+    showContactSuccessNotification(name) {
+        // Create and show success toast
+        const toastContainer = document.querySelector('.toast-container');
+        const successToast = document.createElement('div');
+        successToast.className = 'toast';
+        successToast.setAttribute('role', 'alert');
+        successToast.innerHTML = `
+            <div class="toast-header">
+                <i class="fas fa-check-circle text-success me-2"></i>
+                <strong class="me-auto">Message Sent</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                Thank you ${name}! We've received your message and will get back to you within 24 hours.
+            </div>
+        `;
+        
+        toastContainer.appendChild(successToast);
+        const toastInstance = new bootstrap.Toast(successToast);
+        toastInstance.show();
+        // Remove toast element after it's hidden
+        successToast.addEventListener('hidden.bs.toast', () => {
+            successToast.remove();
+        });
+    }
+
+    handleUrlNavigation() {
+        // Check if URL contains article hash
+        const hash = window.location.hash;
+        if (hash.startsWith('#article-')) {
+            const articleId = parseInt(hash.replace('#article-', ''));
+            if (articleId) {
+                // Delay to ensure page is fully loaded
+                setTimeout(() => {
+                    this.showArticle(articleId);
+                }, 500);
+            }
+        }
+        // Listen for hash changes
+        window.addEventListener('hashchange', () => {
+            const newHash = window.location.hash;
+            if (newHash.startsWith('#article-')) {
+                const articleId = parseInt(newHash.replace('#article-', ''));
+                if (articleId) {
+                    this.showArticle(articleId);
+                }
+            }
+        });
     }
 
     clearFilters() {
