@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBytes - Professional Technology Blog</title>
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">
+                <i class="fas fa-code me-2"></i>TechBytes
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item category-filter" href="#" data-category="all">All Articles</a></li>
+                            <li><a class="dropdown-item category-filter" href="#" data-category="ai">Artificial Intelligence</a></li>
+                            <li><a class="dropdown-item category-filter" href="#" data-category="webdev">Web Development</a></li>
+                            <li><a class="dropdown-item category-filter" href="#" data-category="mobile">Mobile Development</a></li>
+                            <li><a class="dropdown-item category-filter" href="#" data-category="cloud">Cloud Computing</a></li>
+                            <li><a class="dropdown-item category-filter" href="#" data-category="cybersecurity">Cybersecurity</a></li>
+                            <li><a class="dropdown-item category-filter" href="#" data-category="datascience">Data Science</a></li>
+                            <li><a class="dropdown-item category-filter" href="#" data-category="softeng">Software Engineering</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                
+                <!-- Search Bar -->
+                <div class="d-flex me-3">
+                    <input class="form-control me-2" type="search" id="searchInput" placeholder="Search articles..." aria-label="Search">
+                    <button class="btn btn-outline-light" type="button" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <!-- Theme Toggle -->
+                <button class="btn btn-outline-light" id="themeToggle" type="button">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Carousel -->
+    <section id="hero" class="hero-section">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="hero-slide" style="background-image: url('https://pixabay.com/get/gc07b607fa5f9e9feab919273b92bfe965c9cdfde61be1ffb276819648480afbacc4c0fa573b29dbed4451b72e94f91d9dd34cd1ddd61b265939965c519e70503_1280.jpg');">
+                        <div class="hero-overlay"></div>
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8 text-center text-white">
+                                    <h1 class="display-3 fw-bold mb-4">The Future of AI Technology</h1>
+                                    <p class="fs-5 mb-4">Discover cutting-edge insights into artificial intelligence and machine learning that are shaping tomorrow's world.</p>
+                                    <a href="#featured" class="btn btn-primary btn-lg">Explore Articles</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: url('https://pixabay.com/get/ge30b011cfa4332b543a5741055412bd53b1c3fb8bbd370830dd62f3e67b522d0bc6827971e5c772cfc49e6785025e2756b9e376c1638d9e83accd9b960f86f62_1280.png');">
+                        <div class="hero-overlay"></div>
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8 text-center text-white">
+                                    <h1 class="display-3 fw-bold mb-4">Modern Web Development</h1>
+                                    <p class="fs-5 mb-4">Master the latest frameworks, tools, and best practices in contemporary web development.</p>
+                                    <a href="#featured" class="btn btn-primary btn-lg">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: url('https://pixabay.com/get/g0af83117f9c28d8a2eaaa0dd773ba0383624b991e64308b6021bf6e4f319b4017e92bd685df66b9175d7037e32406cd20363c781bd7cc4f9e1cb9ef08628aa9f_1280.jpg');">
+                        <div class="hero-overlay"></div>
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8 text-center text-white">
+                                    <h1 class="display-3 fw-bold mb-4">Cybersecurity Excellence</h1>
+                                    <p class="fs-5 mb-4">Stay ahead of threats with comprehensive cybersecurity strategies and best practices.</p>
+                                    <a href="#featured" class="btn btn-primary btn-lg">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <!-- Search Results Info -->
+        <div id="searchResults" class="alert alert-info d-none mb-4">
+            <i class="fas fa-search me-2"></i>
+            <span id="searchResultText"></span>
+            <button type="button" class="btn-close float-end" id="clearSearch"></button>
+        </div>
+
+        <!-- Category Filter Badges -->
+        <div class="mb-4">
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-secondary category-badge active" data-category="all">All</span>
+                <span class="badge bg-primary category-badge" data-category="ai">AI</span>
+                <span class="badge bg-success category-badge" data-category="webdev">Web Dev</span>
+                <span class="badge bg-info category-badge" data-category="mobile">Mobile</span>
+                <span class="badge bg-warning category-badge" data-category="cloud">Cloud</span>
+                <span class="badge bg-danger category-badge" data-category="cybersecurity">Security</span>
+                <span class="badge bg-dark category-badge" data-category="datascience">Data Science</span>
+                <span class="badge bg-purple category-badge" data-category="softeng">Software Eng</span>
+            </div>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="row" id="articlesContainer">
+            <!-- Articles will be loaded here by JavaScript -->
+        </div>
+
+        <!-- Load More Button -->
+        <div class="text-center mt-5">
+            <button class="btn btn-outline-primary btn-lg" id="loadMoreBtn">
+                <i class="fas fa-plus me-2"></i>Load More Articles
+            </button>
+        </div>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section mt-5 p-5 rounded-3" style="background: linear-gradient(135deg, rgba(0,123,255,0.8), rgba(108,117,125,0.8)), url('https://pixabay.com/get/g3c99ff59968db02b136c3fadb23f69c968a0c3fd1df8f9b19c01d31319a15733fd978302fe9382b2bdb7575a660729e1bfb9a417515abef30735e913bf60a3c7_1280.jpg') center/cover;">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 text-center text-white">
+                    <h2 class="fw-bold mb-3">Stay Updated</h2>
+                    <p class="mb-4">Get the latest tech insights delivered to your inbox weekly</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email">
+                        <button class="btn btn-light" type="button">
+                            <i class="fas fa-paper-plane me-1"></i>Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sidebar for larger screens -->
+    <aside class="sidebar d-none d-lg-block">
+        <div class="sidebar-content">
+            <h5 class="fw-bold mb-3">Categories</h5>
+            <div class="list-group">
+                <a href="#" class="list-group-item list-group-item-action category-filter active" data-category="all">
+                    <i class="fas fa-list me-2"></i>All Articles
+                </a>
+                <a href="#" class="list-group-item list-group-item-action category-filter" data-category="ai">
+                    <i class="fas fa-robot me-2"></i>Artificial Intelligence
+                </a>
+                <a href="#" class="list-group-item list-group-item-action category-filter" data-category="webdev">
+                    <i class="fas fa-code me-2"></i>Web Development
+                </a>
+                <a href="#" class="list-group-item list-group-item-action category-filter" data-category="mobile">
+                    <i class="fas fa-mobile-alt me-2"></i>Mobile Development
+                </a>
+                <a href="#" class="list-group-item list-group-item-action category-filter" data-category="cloud">
+                    <i class="fas fa-cloud me-2"></i>Cloud Computing
+                </a>
+                <a href="#" class="list-group-item list-group-item-action category-filter" data-category="cybersecurity">
+                    <i class="fas fa-shield-alt me-2"></i>Cybersecurity
+                </a>
+                <a href="#" class="list-group-item list-group-item-action category-filter" data-category="datascience">
+                    <i class="fas fa-chart-line me-2"></i>Data Science
+                </a>
+                <a href="#" class="list-group-item list-group-item-action category-filter" data-category="softeng">
+                    <i class="fas fa-cog me-2"></i>Software Engineering
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Scroll to Top Button -->
+    <button class="btn btn-primary scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-code me-2"></i>TechBytes
+                    </h5>
+                    <p>Your premier destination for cutting-edge technology insights, tutorials, and industry analysis.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-medium fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">About</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Contact</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h6 class="fw-bold mb-3">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">AI & Machine Learning</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Web Development</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Cybersecurity</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Cloud Computing</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h6 class="fw-bold mb-3">Newsletter</h6>
+                    <p class="small">Stay updated with our latest articles and tech insights.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 TechBytes. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Made with <i class="fas fa-heart text-danger"></i> for the tech community</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Article Modal -->
+    <div class="modal fade" id="articleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Article content will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Share Article</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/articles.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
